@@ -12,6 +12,7 @@
     const s = Math.min(innerWidth / 1920, innerHeight / 1080);
     stage.style.transform = `translate(-50%, -50%) scale(${s})`;
   }
+
   function show(n) {
     index = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, i) => s.classList.toggle('active', i === index));
@@ -21,13 +22,16 @@
     const lb = document.getElementById('lightbox');
     if (lb) lb.hidden = true;
     history.replaceState(null, '', `#${index + 1}`);
-    const id = slides[index].id;
-    const video = document.getElementById('demo');
-    if (video) {
-      if (id === 's-video') { video.currentTime = 0; video.play().catch(() => {}); }
-      else video.pause();
-    }
+    document.querySelectorAll('.js-vid').forEach(v => {
+      if (slides[index].contains(v)) {
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
   }
+
   const interactive = el => el.closest('button, input, select, textarea, video, iframe, a');
   document.addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('input, textarea')) return;
@@ -111,19 +115,37 @@
     bugsEl.appendChild(card);
   });
 
-  // Vídeo com controles próprios
-  const vid = document.getElementById('demo');
-  const vplay = document.getElementById('vplay'), vtrack = document.getElementById('vtrack'), vfill = document.getElementById('vfill'), vtime = document.getElementById('vtime');
+  // Vídeos com controles próprios (suporta múltiplos slides de vídeo)
   const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-  let vdur = 75.8;
-  vid.addEventListener('loadedmetadata', () => { if (isFinite(vid.duration)) vdur = vid.duration; });
-  const vsync = () => { vfill.style.width = `${Math.min(100, (vid.currentTime / vdur) * 100)}%`; vtime.textContent = `${mmss(vid.currentTime)} / ${mmss(vdur)}`; vplay.textContent = vid.paused ? '▶' : '❚❚'; };
-  ['timeupdate', 'play', 'pause', 'ended'].forEach(ev => vid.addEventListener(ev, vsync));
-  const vtoggle = () => { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); };
-  vid.onclick = vtoggle; vplay.onclick = vtoggle;
-  vtrack.onclick = e => { const r = vtrack.getBoundingClientRect(); vid.currentTime = ((e.clientX - r.left) / r.width) * vdur; };
-  vtrack.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.stopPropagation(); e.preventDefault(); vid.currentTime = Math.max(0, vid.currentTime + (e.key === 'ArrowRight' ? 5 : -5)); } };
-  document.addEventListener('keydown', e => { if ((e.key === 'k' || e.key === 'K') && slides[index].id === 's-video') vtoggle(); });
+  document.querySelectorAll('.js-video-slide').forEach(slideEl => {
+    const vid = slideEl.querySelector('.js-vid');
+    const vplay = slideEl.querySelector('.js-vplay');
+    const vtrack = slideEl.querySelector('.js-vtrack');
+    const vfill = slideEl.querySelector('.js-vfill');
+    const vtime = slideEl.querySelector('.js-vtime');
+    if (!vid) return;
+
+    let vdur = 60;
+    vid.addEventListener('loadedmetadata', () => { if (isFinite(vid.duration)) vdur = vid.duration; vsync(); });
+    const vsync = () => {
+      vfill.style.width = `${Math.min(100, (vid.currentTime / vdur) * 100)}%`;
+      vtime.textContent = `${mmss(vid.currentTime)} / ${mmss(vdur)}`;
+      vplay.textContent = vid.paused ? '▶' : '❚❚';
+    };
+    ['timeupdate', 'play', 'pause', 'ended'].forEach(ev => vid.addEventListener(ev, vsync));
+    const vtoggle = () => { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); };
+    vid.onclick = vtoggle;
+    vplay.onclick = vtoggle;
+    vtrack.onclick = e => { const r = vtrack.getBoundingClientRect(); vid.currentTime = ((e.clientX - r.left) / r.width) * vdur; };
+    vtrack.onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.stopPropagation(); e.preventDefault(); vid.currentTime = Math.max(0, vid.currentTime + (e.key === 'ArrowRight' ? 5 : -5)); } };
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'k' || e.key === 'K') {
+      const vid = slides[index].querySelector('.js-vid');
+      if (vid) { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); }
+    }
+  });
 
   document.fonts.ready.then(fit); fit(); show(index);
 })();
