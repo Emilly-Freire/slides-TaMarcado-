@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaMarcado! · Defesa do Projeto Integrador</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 Capa -->
+<section class="slide cover" data-notes="Apresente o TaMarcado!, a equipe VitalTech Labs e o objetivo do projeto integrador.">
+  <div class="cover-copy">
+    <span class="kicker">C1 — Integração · Defesa do Projeto Integrador</span>
+    <h1>Ta<em>Marcado!</em></h1>
+    <p class="sub">Sua rotina organizada, no horário certo.</p>
+    <p class="cover-meta"><strong>VitalTech Labs · StartUp InnovateCorp</strong><br>Luce Tanimoto · Vitória Bauer · Melissa Dias<br>Emilly Crisanto · Emylly Januzzi<br>CST em Análise e Desenvolvimento de Sistemas · 07/12/2026</p>
+  </div>
+  <div class="cover-art" aria-label="Identidade visual do TaMarcado">
+    <div class="burger card" style="padding:44px;display:flex;flex-direction:column;gap:22px;justify-content:center;background:#fff;color:#142b4a;font-size:42px;font-weight:900;transform:rotate(-5deg)"><span>✓ Agenda</span><span>◷ Lembretes</span><span>▦ Compromissos</span></div>
+    <div class="pizza sticker" style="width:360px;right:50px;top:300px;left:auto;bottom:auto;transform:rotate(8deg)">Tudo no horário!</div>
+    <span class="sticker" style="left:70px;top:90px;transform:rotate(-4deg)">TaMarcado!</span>
+  </div>
+</section>
+
+<!-- 2 Problema -->
+<section class="slide" data-notes="Explique o problema das agendas físicas e a oportunidade de centralizar a rotina em uma aplicação web.">
+  <span class="kicker">C1 · Integração</span><h2 class="title">Contexto e problema</h2>
+  <p class="lead">Profissionais com rotina acelerada enfrentam conflitos de horários e esquecimentos ao depender de agendas de papel, causando perda de prazos e desorganização diária.</p>
+  <div class="trio">
+    <div class="card"><span class="tag">Problema identificado</span><h3>Conflitos de horários</h3><p>Perda de anotações físicas, compromissos sobrepostos e esquecimentos.</p></div>
+    <div class="card"><span class="tag">Cenário organizacional</span><h3>InnovateCorp</h3><p>Gestão digital de rotinas pessoais por meio de uma aplicação web centralizada.</p></div>
+    <div class="card"><span class="tag">Justificativa</span><h3>Mais organização</h3><p>Alertas automáticos, segurança das informações e redução do uso de papel.</p></div>
+  </div><div class="foot"><span>TaMarcado! · VitalTech Labs</span><span>Green IT · LGPD</span></div>
+</section>
+
+<!-- 3 TAP -->
+<section class="slide" data-notes="Apresente os objetivos SMART, justificativa, premissas, restrições e stakeholders do termo de abertura.">
+  <span class="kicker">C1 · Integração</span><h2 class="title">Termo de Abertura do Projeto — TAP</h2>
+  <div class="trio">
+    <div class="card"><span class="tag">S · Específico</span><h3>CRUD web</h3><p>Cadastro, edição e exclusão de compromissos com alertas internos.</p></div>
+    <div class="card"><span class="tag">M · Mensurável</span><h3>80% digital</h3><p>Meta de gestão digital e redução de 30% no uso de papel.</p></div>
+    <div class="card"><span class="tag">A · Atingível</span><h3>Conflitos</h3><p>Validação automática de conflitos de horários.</p></div>
+  </div>
+  <div class="flow" style="margin-top:36px"><div class="card" style="padding:26px"><b>R · Relevante</b><p>Evitar perdas de agendas físicas.</p></div><div class="arrow">→</div><div class="card" style="padding:26px"><b>T · Temporal</b><p>Entrega e validação em 90 dias.</p></div><div class="arrow">→</div><div class="card" style="padding:26px"><b>Premissas</b><p>Teto de R$ 59.329,82, LGPD e stakeholders definidos.</p></div></div>
+  <div class="foot"><span>Justificativa: agilidade operacional e economia de insumos</span><span>Stakeholders: InnovateCorp · Usuários · VitalTech · LGPD</span></div>
+</section>
+
+<!-- 4 Escopo -->
+<section class="slide" id="s-scope" data-notes="Diferencie o que está incluído e excluído do escopo. Explique a rastreabilidade entre requisitos e casos de uso.">
+  <span class="kicker">C2 · Escopo</span><h2 class="title">Escopo do projeto e rastreabilidade</h2>
+  <p class="lead">Aplicação web centralizada para gestão de compromissos pessoais, com alertas internos e proteção de dados conforme a LGPD.</p>
+  <div class="two">
+    <div class="card"><span class="kicker">Incluído · In Scope</span><h3>Entregas do projeto</h3><ul><li>CRUD web: cadastro, edição e exclusão</li><li>Alertas internos na própria interface</li><li>Brasil API: feriados e datas comemorativas</li><li>Criptografia e controles LGPD</li></ul></div>
+    <div class="card later"><span class="kicker">Excluído · Out of Scope</span><h3>Fora do escopo</h3><ul><li>Integração com Google Calendar ou Outlook</li><li>Aplicativos nativos iOS ou Android</li><li>Gestão financeira ou múltiplos idiomas</li><li>Notificações externas por e-mail</li></ul></div>
+  </div>
+  <div class="note-line">RF-01/02 → UC-01 · RF-03/04 → UC-02, UC-03, UC-07, UC-08 · RF-05/06 → UC-04, UC-05, UC-06, UC-09</div>
+  <div class="foot"><span>Rastreabilidade UML</span><span>TaMarcado! · Escopo aprovado</span></div>
+</section>
+
+<!-- 5 EAP -->
+<section class="slide" data-notes="Mostre os cinco pacotes principais da EAP e os critérios de aceite verificáveis.">
+  <span class="kicker">C2 · Escopo</span><h2 class="title">EAP e dicionário · critérios de aceite</h2>
+  <div class="layers">
+    <div class="layer"><span class="name">1</span><span class="tech">Gestão</span><p>TAP, requisitos e arquitetura do projeto.</p></div>
+    <div class="layer"><span class="name">2</span><span class="tech">Infraestrutura</span><p>Cloud, MySQL e controles LGPD.</p></div>
+    <div class="layer"><span class="name">3</span><span class="tech">Desenvolvimento</span><p>Autenticação, CRUD, alertas e integração API.</p></div>
+    <div class="layer"><span class="name">4–5</span><span class="tech">Testes e implantação</span><p>Testes unitários, integração, UAT, deploy cloud e Go-Live.</p></div>
+  </div>
+  <div class="note-line">Aceite: acesso restrito e criptografia · CRUD com validação de conflitos · alertas no prazo e feriados exibidos · nuvem acessível e zero bugs críticos.</div>
+  <div class="foot"><span>5 pacotes principais · 21 atividades detalhadas</span><span>Dicionário da EAP</span></div>
+</section>
+
+<!-- 6 Diagramas e Documentação Técnica -->
+<section class="slide" id="s-docs" data-notes="Slide com os diagramas da documentação técnica do projeto. Clique em cada miniatura para ampliar.">
+  <span class="kicker">C2 / C3 · Arquitetura e Artefatos do Projeto</span><h2 class="title" style="font-size:76px">Diagramas e documentação técnica</h2>
+  <div class="docs-wrap"><div class="docs-grid">
+    <button type="button" data-src="../img/caso-de-uso-TaMarcado.jpeg"><img src="../img/caso-de-uso-TaMarcado.jpeg" alt="Diagrama de casos de uso"><span>Casos de uso</span></button>
+    <button type="button" data-src="../img/classes.png"><img src="../img/classes.png" alt="Diagrama de classes"><span>Diagrama de classes</span></button>
+    <button type="button" data-src="../img/sequencia.png"><img src="../img/sequencia.png" alt="Diagrama de sequência"><span>Diagrama de sequência</span></button>
+  </div></div>
+  <div class="lightbox" id="lightbox" hidden><img alt=""><span></span></div>
+  <div class="foot"><span>Artefatos UML e de Gestão · TaMarcado!</span><span>Clique em qualquer diagrama para ampliar</span></div>
+</section>
+
+<!-- 7 Cronograma e Caminho Crítico (sem botões Avançar/Reiniciar e com Caminho Crítico em destaque) -->
+<section class="slide" id="s-schedule" data-notes="Apresente o período do cronograma, a estimativa PERT, os marcos e as dependências do caminho crítico.">
+  <span class="kicker">C3 · Tempo</span><h2 class="title">Cronograma e caminho crítico · CPM</h2>
+  <div class="trio">
+    <div class="card"><span class="tag">Duração total</span><h3>67 dias úteis</h3><p>Período planejado: 21/09/2026 a 30/11/2026.</p></div>
+    <div class="card"><span class="tag">Estimativa</span><h3>PERT</h3><p>Técnica de três pontos para estimar a duração das atividades.</p></div>
+    <div class="card"><span class="tag">Dependências</span><h3>CPM</h3><p>DAS → DER/UML → Cloud → CRUD, com atividades encadeadas.</p></div>
+  </div>
+  <div class="flow" style="margin-top:40px"><div class="card" style="padding:26px"><b>M1–M2</b><p>Planejamento<br>04/10/2026</p></div><div class="arrow">→</div><div class="card" style="padding:26px"><b>M3</b><p>Infra e MySQL<br>12/10/2026</p></div><div class="arrow">→</div><div class="card" style="padding:26px"><b>M4–M11</b><p>Dev, MVP, UAT e Go-Live<br>30/11/2026</p></div></div>
+  <div class="states" id="states"></div>
+  <div class="cpm-banner">
+    <span class="cpm-label">Caminho crítico (atividades sem folga)</span>
+    <span class="cpm-seq">1.1 → 1.2 → 1.3 → 2.1 → 2.2 → 3.1 → 3.2 → 3.3 → 4.1 → 4.2 → 5.1 → 5.2</span>
+  </div>
+  <div class="foot"><span>Marcos principais do cronograma · 67 dias úteis</span><span>Folgas identificadas no plano</span></div>
+</section>
+
+<!-- 8 Orçamento -->
+<section class="slide" data-notes="Apresente o orçamento bottom-up, o custo direto, a reserva de contingência e a linha de base aprovada.">
+  <span class="kicker">C4 · Custos</span><h2 class="title">Orçamento e linha de base · Baseline</h2>
+  <p class="lead">Estimativa bottom-up por perfil e recursos. Moeda: Real (R$). Controle semanal via EVM — CPI e SPI.</p>
+  <div class="trio">
+    <div class="card"><span class="tag">Custo direto total</span><h3>R$ 53.936,20</h3><p>Equipe, licenças de software e hospedagem cloud.</p></div>
+    <div class="card"><span class="tag">Contingência</span><h3>R$ 5.393,62</h3><p>Reserva equivalente a 10% do custo direto.</p></div>
+    <div class="card"><span class="tag">Linha de base</span><h3>R$ 59.329,82</h3><p>Orçamento total aprovado para o projeto.</p></div>
+  </div>
+  <div class="note-line">Curva S prevista: Setembro 20% · Outubro 50% · Novembro 30%</div>
+  <div class="foot"><span>Controle financeiro semanal</span><span>Indicadores EVM · CPI / SPI</span></div>
+</section>
+
+<!-- 9 Gestão da Qualidade (exibição completa sem abas interativas, mantendo 100% do conteúdo) -->
+<section class="slide" id="s-oo" data-notes="Apresente os padrões e critérios de qualidade, seus objetivos, referências e formas de comprovação.">
+  <span class="kicker">C5 · Qualidade, RH e comunicações</span><h2 class="title" style="font-size:66px">Gestão da qualidade</h2>
+  <p class="lead" style="font-size:28px;margin-top:12px">Padrões aplicados: LGPD (Lei nº 13.709/2018), ISO/IEC 25010 e acessibilidade WCAG.</p>
+  <div class="qual-grid" id="qual-grid"></div>
+  <div class="foot"><span>0 bugs críticos · cobertura mínima de 80%</span><span>Até 3 defeitos estéticos de baixa prioridade, registrados no FAQ</span></div>
+</section>
+
+<!-- 10 RACI -->
+<section class="slide" data-notes="Apresente os papéis da equipe e explique a matriz RACI: responsável, aprovador, consultado e informado.">
+  <span class="kicker">C5 · Qualidade e RH</span><h2 class="title">Fábrica de software · papéis e matriz RACI</h2>
+  <div class="trio">
+    <div class="card"><span class="tag">GP · Luce Tanimoto</span><h3>Gerente de Projeto</h3><p>EVM, riscos, cronograma e acompanhamento.</p></div>
+    <div class="card"><span class="tag">AN · Vitória Bauer</span><h3>Analista</h3><p>Levantamento de requisitos e apoio ao UAT.</p></div>
+    <div class="card"><span class="tag">ARQ/DBA · Melissa Dias</span><h3>Arquiteta</h3><p>Cloud, MySQL, arquitetura e LGPD.</p></div>
+  </div>
+  <div class="flow" style="margin-top:30px"><div class="card" style="padding:24px"><b>DEV · Emilly Crisanto</b><p>Desenvolvimento Full Stack.</p></div><div class="arrow">+</div><div class="card" style="padding:24px"><b>QA · Emylly Januzzi</b><p>Testes e homologação.</p></div><div class="arrow">→</div><div class="card" style="padding:24px"><b>RACI</b><p>R responsável · A aprovador · C consultado · I informado.</p></div></div>
+  <div class="foot"><span>Code Review: Melissa Dias · CI no GitHub</span><span>Testes unitários, integração e UAT</span></div>
+</section>
+
+<!-- 11 Comunicações -->
+<section class="slide" data-notes="Apresente os canais, públicos, periodicidade e responsáveis pela comunicação do projeto.">
+  <span class="kicker">C5 · Qualidade, RH e comunicações</span><h2 class="title">Gestão das comunicações</h2>
+  <table class="tk"><tr><td>Status Report</td><td>Sponsor · InnovateCorp</td><td>Reunião online + e-mail · quinzenal · Luce Tanimoto</td></tr><tr><td>Daily técnica</td><td>Equipe VitalTech Labs</td><td>WhatsApp · diária (15 min) · toda a equipe</td></tr><tr><td>Revisão de Sprint</td><td>Sponsor e usuários</td><td>Reunião online (demo) · fim de iteração · Luce e Emilly</td></tr><tr><td>Escalonamento de riscos</td><td>Stakeholders</td><td>E-mail / Jira · imediato · Luce Tanimoto</td></tr></table>
+  <div class="note-line">Relatório quinzenal: situação Verde (CPI ≥ 1,0 e SPI ≥ 1,0) · próxima ação: homologação UAT (M9).</div>
+  <div class="foot"><span>Avanço: CRUD e autenticação</span><span>Risco monitorado: sobrecarga técnica R-03</span></div>
+</section>
+
+<!-- 12 Gestão de Riscos (exibição direta dos 3 cartões sem clique, mantendo 100% do conteúdo) -->
+<section class="slide dark" id="s-tests" data-notes="Apresente os principais riscos, responsáveis e respostas previstas.">
+  <span class="kicker">C6 · Riscos e aquisições</span><h2 class="title" style="font-size:76px">Gestão de riscos · matriz 3×3</h2>
+  <div class="t-stats"><span><b>3</b> riscos prioritários</span><span><b>3×3</b> matriz</span><span><b>CTC</b> padrão</span><span><b>100%</b> responsáveis definidos</span></div>
+  <div class="bugs" id="bugs"></div><div class="foot"><span>Impacto × Probabilidade</span><span>R-01 · R-02 · R-03 e demais riscos do registro</span></div>
+</section>
+
+<!-- 13 Aquisições -->
+<section class="slide" data-notes="Explique a decisão Make-or-Buy, os serviços contratados e os critérios de seleção.">
+  <span class="kicker">C6 · Riscos e aquisições</span><h2 class="title">Gestão de aquisições · Make-or-Buy</h2>
+  <p class="lead">O núcleo da aplicação será desenvolvido internamente (Make). Infraestrutura cloud e consulta de feriados via Brasil API serão contratadas externamente (Buy).</p>
+  <div class="trio">
+    <div class="card"><span class="tag">01 · Serviços</span><h3>Buy</h3><p>Cloud AWS/GCP, Brasil API e ferramentas GitHub, Jira e Figma.</p></div>
+    <div class="card"><span class="tag">02 · Contrato e SLA</span><h3>99,9%</h3><p>SLA de nuvem, backup MySQL e uso de planos gratuitos quando aplicável.</p></div>
+    <div class="card"><span class="tag">03 · Seleção</span><h3>Critérios</h3><p>Disponibilidade, custo-benefício e conformidade com a LGPD.</p></div>
+  </div><div class="note-line">Risco e resposta: se a Brasil API ficar indisponível, a agenda continua operando sem a exibição dos feriados.</div>
+  <div class="foot"><span>Cloud: R$ 540,00</span><span>Acompanhamento: VitalTech Labs</span></div>
+</section>
+
+<!-- 14 Jira / MS Project -->
+<section class="slide" data-notes="Mostre a navegação no ambiente de planejamento: EAP, timeline, recursos e relatórios gerenciais.">
+  <span class="kicker">C7 · Ferramenta e fala</span><h2 class="title">Demonstração no Jira / MS Project</h2>
+  <p class="lead">Navegação prática no ambiente de planejamento e controle do TaMarcado! — VitalTech Labs.</p>
+  <table class="tk"><tr><td>EAP estruturada</td><td>5 pacotes principais</td><td>21 atividades detalhadas</td></tr><tr><td>Cronograma e marcos</td><td>Dependências TI/SS</td><td>Caminho crítico de 67 dias úteis</td></tr><tr><td>Recursos alocados</td><td>5 integrantes</td><td>Matriz RACI e horas definidas</td></tr><tr><td>Relatórios gerenciais</td><td>Timeline e Curva S</td><td>Indicadores EVM: CPI / SPI</td></tr></table>
+  <div class="foot"><span>Quadro Kanban / Timeline Jira</span><span>Planilha de Controle PERT/CPM v1.0</span></div>
+</section>
+
+<!-- 15 Lições Aprendidas e Encerramento (cores corrigidas com alto contraste) -->
+<section class="slide dark" id="s-closing" data-notes="Encerre com as lições aprendidas, limitações do plano e próximos passos. Abra para perguntas.">
+  <span class="kicker">C1 · Integração + C7 · Encerramento</span><h2 class="title">Lições aprendidas e próximos passos</h2>
+  <div class="two">
+    <div class="card"><span class="kicker">Aprendizados</span><h3>Planejar para entregar</h3><ul><li>Validar o escopo antecipadamente</li><li>Priorizar o caminho crítico</li><li>Manter aderência à LGPD</li></ul></div>
+    <div class="card later"><span class="kicker">Limitações e evolução</span><h3>Próximos passos</h3><ul><li>Escopo web, sem apps nativos</li><li>Sem sincronização com agendas externas</li><li>Monitorar 80% de adoção em 90 dias</li></ul></div>
+  </div>
+  <div class="thanks"><strong>Obrigado!</strong><span>VitalTech Labs · TaMarcado! · StartUp InnovateCorp</span></div>
+</section>
+
+<!-- 16 Vídeo de Demonstração -->
+<section class="slide dark" id="s-video" data-notes="Apresente a demonstração em vídeo da aplicação TaMarcado! (demo.webm).">
+  <span class="kicker">C7 · Demonstração da Aplicação</span><h2 class="title">Demonstração prática · TaMarcado!</h2>
+  <div class="video-frame"><video id="demo" src="../video/VideoTaMarcado.mp4" muted playsinline preload="auto"></video></div>
+  <div class="vbar"><button type="button" class="vplay" id="vplay" aria-label="Pausar ou continuar">❚❚</button><div class="vtrack" id="vtrack" role="slider" aria-label="Posição do vídeo" tabindex="0"><i id="vfill"></i></div><span class="vtime" id="vtime">0:00 / 1:51</span></div>
+  <div class="foot"><span>VitalTech Labs · TaMarcado!</span><span>Vídeo demonstrativo</span></div>
+</section>
+
+</div></div>
+<div id="progress"></div>
+<div id="notes" aria-live="polite"></div>
+<div id="hud"><button id="prev" aria-label="Slide anterior">‹</button><span id="counter">1 / 16</span><button id="next" aria-label="Próximo slide">›</button><button id="btn-fs">F tela cheia</button></div>
+<script src="../script/script.js"></script>
+</body>
+</html>
