@@ -61,14 +61,27 @@
 
 <!-- 5 EAP -->
 <section class="slide" data-notes="Mostre os cinco pacotes principais da EAP e os critérios de aceite verificáveis.">
-  <span class="kicker">C2 · Escopo</span><h2 class="title">EAP e dicionário · critérios de aceite</h2>
-  <div class="layers">
-    <div class="layer"><span class="name">1</span><span class="tech">Gestão</span><p>TAP, requisitos e arquitetura do projeto.</p></div>
-    <div class="layer"><span class="name">2</span><span class="tech">Infraestrutura</span><p>Cloud, MySQL e controles LGPD.</p></div>
-    <div class="layer"><span class="name">3</span><span class="tech">Desenvolvimento</span><p>Autenticação, CRUD, alertas e integração API.</p></div>
-    <div class="layer"><span class="name">4–5</span><span class="tech">Testes e implantação</span><p>Testes unitários, integração, UAT, deploy cloud e Go-Live.</p></div>
+  <span class="kicker">C2 · Escopo</span><h2 class="title">EAP e dicionário</h2>
+  <div class="two" style="margin-top: 32px; flex: 1; min-height: 0; align-items: stretch;">
+    <button type="button" class="card" data-src="./img/pacotes.PNG" style="padding: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: zoom-in; font: inherit;">
+      <img src="./img/pacotes.PNG" alt="Estrutura Analítica do Projeto (EAP)" style="width: 100%; max-height: 490px; object-fit: contain;">
+      <span style="margin-top: 10px; font-size: 20px; font-weight: 800; color: var(--muted);">Estrutura Analítica do Projeto (clique para ampliar)</span>
+    </button>
+    <div class="card" style="padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+      <div>
+        <span class="kicker">Dicionário · Critérios de aceite</span>
+        <h3 style="font-size: 38px; margin: 8px 0 14px;">Pacotes detalhados</h3>
+        <ul style="gap: 14px;">
+          <li style="font-size: 24px; line-height: 1.3;"><strong>1. Gestão · 2. Infra · 3. Dev · 4–5. Testes/Implantação:</strong> 5 pacotes principais e 21 atividades detalhadas.</li>
+          <li style="font-size: 24px; line-height: 1.3;"><strong>Pacote 2.3.2 (Proteger dados/LGPD):</strong> Acesso restrito a usuários autenticados e dados sensíveis criptografados (Resp: Melissa).</li>
+          <li style="font-size: 24px; line-height: 1.3;"><strong>Pacote 3.2.1 (CRUD Compromissos):</strong> Criar, editar e excluir operacionais, validando datas e conflitos antes de salvar (Resp: Emilly).</li>
+          <li style="font-size: 24px; line-height: 1.3;"><strong>Pacote 4.3.2 (Testes UAT):</strong> Fluxos principais (cadastro, agendamento sem conflitos e alertas) aprovados sem bugs críticos (Resp: Emylly e Luce).</li>
+        </ul>
+      </div>
+    </div>
   </div>
-  <div class="note-line">Aceite: acesso restrito e criptografia · CRUD com validação de conflitos · alertas no prazo e feriados exibidos · nuvem acessível e zero bugs críticos.</div>
+  <div class="note-line" style="margin-top: 22px; font-size: 24px;">Aceite: acesso restrito e criptografia · CRUD com validação de conflitos · alertas no prazo e feriados exibidos · nuvem acessível e zero bugs críticos.</div>
+  <div class="lightbox" hidden><img alt=""><span></span></div>
   <div class="foot"><span>5 pacotes principais · 21 atividades detalhadas</span><span>Dicionário da EAP</span></div>
 </section>
 
@@ -86,7 +99,7 @@
 
 <!-- 7 Cronograma e Caminho Crítico (sem botões Avançar/Reiniciar e com Caminho Crítico em destaque) -->
 <section class="slide" id="s-schedule" data-notes="Apresente o período do cronograma, a estimativa PERT, os marcos e as dependências do caminho crítico.">
-  <span class="kicker">C3 · Tempo</span><h2 class="title">Cronograma e caminho crítico · CPM</h2>
+  <span class="kicker">C3 · Tempo</span><h2 class="title">Cronograma e caminho crítico</h2>
   <div class="trio">
     <div class="card"><span class="tag">Duração total</span><h3>67 dias úteis</h3><p>Período planejado: 21/09/2026 a 30/11/2026.</p></div>
     <div class="card"><span class="tag">Estimativa</span><h3>PERT</h3><p>Técnica de três pontos para estimar a duração das atividades.</p></div>
@@ -103,7 +116,7 @@
 
 <!-- 8 Orçamento -->
 <section class="slide" data-notes="Apresente o orçamento bottom-up, o custo direto, a reserva de contingência e a linha de base aprovada.">
-  <span class="kicker">C4 · Custos</span><h2 class="title">Orçamento e linha de base · Baseline</h2>
+  <span class="kicker">C4 · Custos</span><h2 class="title">Orçamento e linha de base</h2>
   <p class="lead">Estimativa bottom-up por perfil e recursos. Moeda: Real (R$). Controle semanal via EVM — CPI e SPI.</p>
   <div class="trio">
     <div class="card"><span class="tag">Custo direto total</span><h3>R$ 53.936,20</h3><p>Equipe, licenças de software e hospedagem cloud.</p></div>

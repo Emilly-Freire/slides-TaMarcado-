@@ -19,8 +19,7 @@
     counter.textContent = `${index + 1} / ${slides.length}`;
     progress.style.width = `${((index + 1) / slides.length) * 100}%`;
     notes.innerHTML = slides[index].dataset.notes || '';
-    const lb = document.getElementById('lightbox');
-    if (lb) lb.hidden = true;
+    document.querySelectorAll('.lightbox').forEach(lb => lb.hidden = true);
     history.replaceState(null, '', `#${index + 1}`);
     document.querySelectorAll('.js-vid').forEach(v => {
       if (slides[index].contains(v)) {
@@ -61,14 +60,20 @@
     statesEl.appendChild(card);
   });
 
- // Documentação: amplia diagrama
-  const lb = document.getElementById('lightbox');
-  document.querySelectorAll('[data-src]').forEach(b => b.onclick = () => {
-    lb.querySelector('img').src = b.dataset.src;
-    lb.querySelector('span').textContent = b.querySelector('span').textContent;
-    lb.hidden = false;
+ // Amplia imagem (funciona nos slides 5 e 6)
+  document.querySelectorAll('[data-src]').forEach(b => {
+    b.onclick = () => {
+      const slide = b.closest('.slide');
+      const lb = slide.querySelector('.lightbox') || document.getElementById('lightbox');
+      if (!lb) return;
+      lb.querySelector('img').src = b.dataset.src;
+      lb.querySelector('span').textContent = b.querySelector('span')?.textContent || '';
+      lb.hidden = false;
+    };
   });
-  lb.onclick = () => { lb.hidden = true; };
+  document.querySelectorAll('.lightbox').forEach(lb => {
+    lb.onclick = () => { lb.hidden = true; };
+  });
 
   // Gestão da qualidade (mesmo conteúdo original em exibição direta)
   const oo = [
