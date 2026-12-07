@@ -717,3 +717,64 @@ video { display: block; width: 100%; height: 100%; background: #000; object-fit:
   bottom: 26px;
   font-size: 20px;
 }
+
+/* Slide 13 — Aquisições (ajuste de altura para não encostar no rodapé) */
+#s-proc {
+  padding: 64px 100px 84px;
+}
+
+#s-proc h2.title {
+  font-size: 68px;
+  line-height: 1.04;
+  margin-top: 12px;
+}
+
+#s-proc .lead {
+  font-size: 27px;
+  line-height: 1.3;
+  margin-top: 14px;
+  max-width: 100%;
+}
+
+#s-proc .trio {
+  margin-top: 24px;
+  gap: 26px;
+}
+
+#s-proc .trio .card {
+  min-height: 0;
+  padding: 26px 30px;
+  gap: 12px;
+}
+
+#s-proc .trio .tag {
+  font-size: 18px;
+  padding: 4px 14px;
+}
+
+#s-proc .trio h3 {
+  font-size: 40px;
+}
+
+#s-proc .trio p {
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+#s-proc .note-line {
+  margin-top: 22px;
+  font-size: 22px;
+  line-height: 1.3;
+  background: var(--surface);
+  border: 2px solid var(--outline);
+  border-radius: 16px;
+  padding: 14px 22px;
+  color: var(--ink);
+}
+
+#s-proc .foot {
+  left: 100px;
+  right: 100px;
+  bottom: 26px;
+  font-size: 20px;
+}
