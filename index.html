@@ -79,11 +79,18 @@
       <div>3. Desenvolvimento</div>
       <div>4–5. Testes / Implantação</div>
     </div>
+    <div class="eap-row eap-packages">
+      <div>1.2.4 Validar requisitos</div>
+      <div>2.3.2 Proteger dados (LGPD)</div>
+      <div>3.2.1 CRUD &amp; 3.3.1 Alertas</div>
+      <div>4.3.2 UAT &amp; 5.2.2 Go-Live</div>
+    </div>
   </div>
 
   <div class="card eap-dict">
     <h3>Dicionário · Critérios de aceite verificáveis</h3>
     <ul>
+      <li><strong>• Pacote 1.2.4 (Validar requisitos):</strong> Requisitos revisados e aprovados pelo patrocinador, com histórias de usuário validadas e sem dúvidas em aberto (Resp: Luce).</li>
       <li><strong>• Pacote 2.3.2 (Proteger dados/LGPD):</strong> Acesso restrito a usuários autenticados e dados sensíveis criptografados (Resp: Melissa).</li>
       <li><strong>• Pacote 3.2.1 (CRUD Compromissos):</strong> Criar, editar e excluir operacionais, validando datas e conflitos antes de salvar (Resp: Emilly).</li>
       <li><strong>• Pacote 4.3.2 (Testes UAT):</strong> Fluxos principais (cadastro, agendamento sem conflitos e alertas) aprovados sem bugs críticos (Resp: Emylly e Luce).</li>
@@ -109,25 +116,35 @@
 </section>
 
 <!-- 7 Cronograma e Caminho Crítico -->
-<section class="slide" id="s-schedule" data-notes="Apresente o período do cronograma, a estimativa PERT, os marcos, as dependências justificadas e os dois caminhos críticos equivalentes.">
-  <span class="kicker">C3 · Tempo</span><h2 class="title">Cronograma e caminho crítico</h2>
-  <div class="trio">
-    <div class="card"><span class="tag">Duração total</span><h3>67 dias úteis</h3><p>Horizonte de 90 dias (21/09/2026 a 30/11/2026) · 11 marcos (M1–M11).</p></div>
-    <div class="card"><span class="tag">Estimativa</span><h3>PERT (3 pontos)</h3><p><strong>TE = (O + 4M + P) / 6</strong> aplicado às 21 atividades da EAP.</p></div>
-    <div class="card"><span class="tag">Dependências (TI / SS)</span><h3>Lógica técnica</h3><p>Obrigatórias (DAS→DER/UML→Cloud→CRUD) e paralela SS (3.2.2 Tags).</p></div>
+<section class="slide" id="s-schedule" data-notes="Apresente o gráfico do cronograma, o período de 67 dias úteis, a estimativa PERT, os marcos e os dois caminhos críticos equivalentes.">
+  <span class="kicker">C3 · Tempo</span>
+  <h2 class="title">Cronograma e caminho crítico</h2>
+
+  <div class="schedule-layout">
+    <!-- Coluna da Esquerda: Espaço para a Imagem (com zoom ao clicar) -->
+    <button type="button" class="card schedule-img-card" data-src="./img/gantt.jpeg">
+      <img src="./img/gantt.jpeg" alt="Gráfico de Gantt e Caminho Crítico">
+      <span>Gráfico de Gantt / Rede CPM (clique para ampliar)</span>
+    </button>
+
+    <!-- Coluna da Direita: Dados técnicos, Marcos e Caminho Crítico -->
+    <div class="schedule-info">
+      <div class="trio">
+        <div class="card"><span class="tag">Duração</span><h3>67 dias</h3><p>21/09 a 30/11/2026 · 11 marcos.</p></div>
+        <div class="card"><span class="tag">Estimativa</span><h3>PERT</h3><p><strong>TE = (O+4M+P)/6</strong> nas 21 tarefas.</p></div>
+        <div class="card"><span class="tag">Lógica</span><h3>TI / SS</h3><p>DAS→DER/UML→Cloud; 3.2.2 em SS.</p></div>
+      </div>
+
+      <div class="states" id="states"></div>
+
+      <div class="cpm-banner">
+        <span class="cpm-label">2 Caminhos críticos (folga = 0) · Folgas: 3.1.3 (13d), 3.2.2 (13d), 3.4.1 (6d), 3.2.3 (4d)</span>
+        <span class="cpm-seq">1.1 → 1.2 → 1.3.1 → (1.3.2 DER || 1.3.3 UML) → 1.3.4 → 2.1 → 2.2 → 3.1.1 → 3.1.2 → 3.2.1 → 3.3.1 → 3.3.2 → 4.1 → 4.2 → 5.1 → 5.2</span>
+      </div>
+    </div>
   </div>
-  <div class="flow" style="margin-top:40px">
-    <div class="card" style="padding:26px"><b>M1–M2</b><p>Requisitos e Protótipos<br>04/10/2026</p></div>
-    <div class="arrow">→</div>
-    <div class="card" style="padding:26px"><b>M3</b><p>Infra Cloud e MySQL<br>12/10/2026</p></div>
-    <div class="arrow">→</div>
-    <div class="card" style="padding:26px"><b>M4–M11</b><p>Dev, MVP, UAT e Go-Live<br>30/11/2026</p></div>
-  </div>
-  <div class="states" id="states"></div>
-  <div class="cpm-banner">
-    <span class="cpm-label">2 Caminhos críticos equivalentes (folga = 0) · Folgas: 3.1.3 (13d), 3.2.2 (13d), 3.4.1 (6d), 3.2.3 (4d)</span>
-    <span class="cpm-seq">1.1 → 1.2 → 1.3.1 → (1.3.2 DER || 1.3.3 UML) → 1.3.4 → 2.1 → 2.2 → 3.1.1 → 3.1.2 → 3.2.1 → 3.3.1 → 3.3.2 → 4.1 → 4.2 → 5.1 → 5.2</span>
-  </div>
+
+  <div class="lightbox" hidden><img alt=""><span></span></div>
   <div class="foot"><span>PERT/CPM (Rabechini Jr. &amp; Carvalho / PMBOK) · 67 dias úteis</span><span>Folgas não críticas mapeadas</span></div>
 </section>
 
